@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Toto 777 - Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #3a0b0b 0%, #1f0303 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .dashboard-container {
+            width: 100%;
+            max-width: 550px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFD966 0%, #FF4500 80%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 6px;
+        }
+
+        .header p {
+            color: #ffbb77;
+            font-size: 13px;
+            border-bottom: 1px dashed #b8432e;
+            display: inline-block;
+            padding-bottom: 6px;
+        }
+
+        /* Card User Info Premium */
+        .user-card {
+            background: linear-gradient(135deg, rgba(212, 50, 15, 0.3) 0%, rgba(0, 0, 0, 0.7) 100%);
+            backdrop-filter: blur(10px);
+            border-radius: 48px;
+            padding: 28px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255, 87, 34, 0.5);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .user-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .avatar-section {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .avatar {
+            background: linear-gradient(145deg, #d4320f, #8b2c0e);
+            width: 80px;
+            height: 80px;
+            border-radius: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            box-shadow: 0 0 0 4px rgba(255, 87, 34, 0.3), 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .username-display {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .username-label {
+            font-size: 14px;
+            color: #ffaa77;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 6px;
+        }
+
+        .username-value {
+            font-size: 28px;
+            font-weight: 800;
+            color: #FFD966;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            word-break: break-word;
+        }
+
+        /* Saldo Section */
+        .saldo-section {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 32px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #ff5722;
+            margin-top: 8px;
+        }
+
+        .saldo-label {
+            font-size: 14px;
+            color: #ffaa77;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .saldo-value {
+            font-size: 42px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #FFD966, #FFA500);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(255, 100, 0, 0.5);
+            letter-spacing: 2px;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 24px;
+            padding: 16px;
+            text-align: center;
+            border: 1px solid rgba(212, 50, 15, 0.4);
+            transition: all 0.2s;
+        }
+
+        .stat-card:hover {
+            border-color: #ff5722;
+            background: rgba(212, 50, 15, 0.1);
+        }
+
+        .stat-icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: #ffaa77;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #FFD966;
+            margin-top: 4px;
+        }
+
+        /* Button Group */
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .btn-spin {
+            background: linear-gradient(95deg, #d4320f, #ff5722);
+            border: none;
+            padding: 16px;
+            border-radius: 60px;
+            font-weight: 800;
+            font-size: 20px;
+            color: #fff2e0;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(212, 50, 15, 0.4);
+        }
+
+        .btn-spin:hover {
+            background: linear-gradient(95deg, #ff3c0f, #ff6e3a);
+            transform: scale(0.98);
+            box-shadow: 0 8px 25px rgba(255, 70, 0, 0.5);
+        }
+
+        .btn-topup {
+            background: linear-gradient(95deg, #f39c12, #e67e22);
+            border: none;
+            padding: 14px;
+            border-radius: 60px;
+            font-weight: 800;
+            font-size: 18px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .btn-topup:hover {
+            background: linear-gradient(95deg, #f5b041, #eb984e);
+            transform: scale(0.98);
+        }
+
+        .btn-logout {
+            background: transparent;
+            border: 2px solid #d4320f;
+            padding: 14px;
+            border-radius: 60px;
+            font-weight: 800;
+            font-size: 18px;
+            color: #ffc487;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-logout:hover {
+            background: rgba(212, 50, 15, 0.25);
+            transform: scale(0.98);
+            border-color: #ff6a3d;
+            color: #fff0e0;
+        }
+
+        .footer-warning {
+            text-align: center;
+            font-size: 10px;
+            color: #ff9466;
+            margin-top: 20px;
+            font-weight: 500;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="header">
+            <h1>🎰 TOTO 777 DASHBOARD</h1>
+            <p>SPIN PASTI GACOR🔥</p>
+        </div>
+
+        <!-- User Info Card -->
+        <div class="user-card">
+            <div class="avatar-section">
+                <div class="avatar">
+                    💸
+                </div>
+            </div>
+            <div class="username-display">
+                <div class="username-label">USERNAME</div>
+                <div class="username-value" id="displayUsername">-</div>
+            </div>
+            <div class="saldo-section">
+                <div class="saldo-label">SALDO 💰</div>
+                <div class="saldo-value" id="displaySaldo">-</div>
+            </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-label">STATUS</div>
+                <div class="stat-value" id="statusValue">Aktif</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📅</div>
+                <div class="stat-label"></div>
+                <div class="stat-value" id="joinDate">Hari ini</div>
+            </div>
+        </div>
+
+        <!-- Button Group -->
+        <div class="button-group">
+            <a href="spin.html" class="btn-spin">
+                🎰 MULAI SPIN 🎰
+            </a>
+            <a href="topup.html" class="btn-topup">
+                💰 TOP UP SALDO 💰
+            </a>
+            <button class="btn-logout" id="logoutBtn">
+                🚪 LOGOUT
+            </button>
+        </div>
+   </div>
+
+    <script>
+        const isLoggedIn = localStorage.getItem('isLoggedIn');
+        const loggedUsername = localStorage.getItem('loggedUsername');
+        let userSaldo = localStorage.getItem('userSaldo');
+
+        if (!isLoggedIn || isLoggedIn !== 'true') {
+            window.location.href = 'signin.html';
+        }
+
+        if (!userSaldo || userSaldo === 'null' || userSaldo === 'undefined') {
+            userSaldo = 'Rp0';
+            localStorage.setItem('userSaldo', 'Rp0');
+        }
+
+        document.getElementById('displayUsername').innerText = loggedUsername || 'Player';
+        document.getElementById('displaySaldo').innerHTML = userSaldo;
+
+        const statuses = ['🟢 Online'];
+        const randomStatus = statuses[Math.floor(Math.random() * statuses.length)];
+        document.getElementById('statusValue').innerHTML = randomStatus;
+
+        let regDate = localStorage.getItem('regDate');
+        if (!regDate) {
+            const date = new Date();
+            regDate = date.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+            localStorage.setItem('regDate', regDate);
+        }
+        document.getElementById('joinDate').innerHTML = regDate;
+
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('loggedUsername');
+            localStorage.removeItem('userSaldo');
+            localStorage.removeItem('regDate');
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>

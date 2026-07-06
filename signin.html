@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Toto 777 - Sign In</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #3a0b0b 0%, #1f0303 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 32px 28px;
+            width: 100%;
+            max-width: 460px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 69, 0, 0.5);
+            border: 1px solid #d4320f;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFD966 0%, #FF4500 80%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 12px;
+        }
+
+        .sub {
+            text-align: center;
+            color: #ffbb77;
+            font-size: 14px;
+            margin-bottom: 32px;
+            border-bottom: 1px dashed #b8432e;
+            display: inline-block;
+            width: auto;
+            margin-left: auto;
+            margin-right: auto;
+            padding-bottom: 6px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #ffd8a9;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid #b8432e;
+            border-radius: 40px;
+            font-size: 16px;
+            color: #fff0e0;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            border-color: #ff6a3d;
+            box-shadow: 0 0 0 2px rgba(255, 80, 40, 0.5);
+        }
+
+        .password-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .password-wrapper input {
+            padding-right: 50px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 16px;
+            cursor: pointer;
+            user-select: none;
+            font-size: 20px;
+            background: transparent;
+            border: none;
+            color: #ffaa66;
+        }
+
+        .toggle-password:hover {
+            color: #ff6a2e;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            background: linear-gradient(95deg, #d4320f, #ff5722);
+            border: none;
+            padding: 14px;
+            border-radius: 40px;
+            font-weight: 800;
+            font-size: 18px;
+            color: #fff2e0;
+            margin-top: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(200, 50, 0, 0.4);
+        }
+
+        button[type="submit"]:hover {
+            background: linear-gradient(95deg, #ff3c0f, #ff6e3a);
+            transform: scale(0.98);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #ffaa66;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            color: #ff6a2e;
+        }
+
+        .info-note {
+            margin-top: 24px;
+            background: #2c1511b3;
+            border-radius: 24px;
+            padding: 14px;
+            font-size: 12px;
+            text-align: center;
+            color: #ffcd94;
+            border-left: 3px solid #ff5722;
+        }
+
+        .error-message {
+            color: #ffaa92;
+            font-size: 12px;
+            margin-top: 6px;
+            margin-left: 12px;
+        }
+
+        .success-message {
+            color: #ffefcf;
+            background: #a13216;
+            padding: 12px;
+            border-radius: 40px;
+            text-align: center;
+            margin-top: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>🔐 SIGN IN</h2>
+        <div style="text-align: center;"><div class="sub">Login ke akun anda</div></div>
+
+        <form id="formLogin">
+            <div class="form-group">
+                <label>👤 Username</label>
+                <input type="text" id="loginUsername" placeholder="Masukkan Username" autocomplete="off" required>
+            </div>
+            <div class="form-group">
+                <label>🔒 Password</label>
+                <div class="password-wrapper">
+                    <input type="password" id="loginPassword" placeholder="Masukkan Password" required>
+                    <span class="toggle-password" data-target="loginPassword">👁️</span>
+                </div>
+            </div>
+            <button type="submit">Login</button>
+
+        </form>
+        <div id="loginMessageArea"></div>
+        <a href="index.html" class="back-link">← Kembali ke Beranda</a>
+    </div>
+
+    <script>
+        const SHEETDB_API_URL = "https://sheetdb.io/api/v1/7xtgeqnropyfw";
+        
+        async function fetchUsersFromSheetDB() {
+            try {
+                const response = await fetch(SHEETDB_API_URL);
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                return await response.json();
+            } catch (err) {
+                console.error("Gagal fetch SheetDB:", err);
+                return null;
+            }
+        }
+        
+        async function attemptLogin(username, password) {
+            const users = await fetchUsersFromSheetDB();
+            if (!users) {
+                return { success: false, message: "Gagal terhubung ke database. Cek konfigurasi SheetDB." };
+            }
+            const foundUser = users.find(user => user.Username === username && user.Password === password);
+            if (foundUser) {
+                // Simpan data user ke localStorage untuk dashboard
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('loggedUsername', foundUser.Username);
+                localStorage.setItem('userSaldo', foundUser.Saldo || 'Rp0');
+                return { success: true, message: `Login Success` };
+            } else {
+                return { success: false, message: "Username atau Password salah." };
+            }
+        }
+        
+        function showMessage(containerId, message, isError = true) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            const msgDiv = document.createElement('div');
+            msgDiv.className = isError ? 'error-message' : 'success-message';
+            msgDiv.innerHTML = isError ? `⚠️ ${message}` : `✅ ${message}`;
+            container.innerHTML = '';
+            container.appendChild(msgDiv);
+            setTimeout(() => {
+                if (container.firstChild === msgDiv) container.innerHTML = '';
+            }, 4000);
+        }
+        
+        document.querySelectorAll('.toggle-password').forEach(icon => {
+            icon.addEventListener('click', function() {
+                const targetId = this.getAttribute('data-target');
+                const inputField = document.getElementById(targetId);
+                if (inputField) {
+                    const type = inputField.getAttribute('type') === 'password' ? 'text' : 'password';
+                    inputField.setAttribute('type', type);
+                    this.textContent = type === 'password' ? '👁️' : '👀';
+                }
+            });
+        });
+        
+        const formLogin = document.getElementById('formLogin');
+        formLogin.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!username || !password) {
+                showMessage('loginMessageArea', 'Username dan Password wajib diisi', true);
+                return;
+            }
+            
+            showMessage('loginMessageArea', 'Memeriksa akun ...', false);
+            const loginResult = await attemptLogin(username, password);
+            if (loginResult.success) {
+                showMessage('loginMessageArea', loginResult.message, false);
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 1500);
+            } else {
+                showMessage('loginMessageArea', loginResult.message, true);
+            }
+        });
+    </script>
+</body>
+</html>

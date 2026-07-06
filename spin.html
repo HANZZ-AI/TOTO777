@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Toto 777 - Spin Slot</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #3a0b0b 0%, #1f0303 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .game-container {
+            width: 100%;
+            max-width: 650px;
+        }
+
+        .card {
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 56px;
+            padding: 28px;
+            border: 1px solid #ff5722;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.6);
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFD966 0%, #FF4500 80%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .sub {
+            text-align: center;
+            color: #ffbb77;
+            font-size: 12px;
+            margin: 8px 0 24px 0;
+            padding-bottom: 6px;
+            border-bottom: 1px dashed #b8432e;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .saldo-card {
+            background: linear-gradient(135deg, rgba(212, 50, 15, 0.3), rgba(0, 0, 0, 0.6));
+            border-radius: 40px;
+            padding: 16px 24px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #ff5722;
+        }
+
+        .saldo-label {
+            font-size: 16px;
+            font-weight: 600;
+            color: #ffd8a9;
+        }
+
+        .saldo-value {
+            font-size: 28px;
+            font-weight: 900;
+            color: #FFD966;
+        }
+
+        .slot-machine {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 40px;
+            padding: 30px 20px;
+            margin-bottom: 24px;
+            border: 2px solid #ff5722;
+        }
+
+        .reels {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-direction: row;
+        }
+
+        .reel {
+            width: 100px;
+            height: 120px;
+            background: linear-gradient(145deg, #1a1a2e, #0f0f1a);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+            border: 2px solid #ff5722;
+            box-shadow: 0 0 20px rgba(255, 87, 34, 0.3);
+        }
+
+        .reel.spinning {
+            animation: slotSpin 0.08s linear infinite;
+        }
+
+        @keyframes slotSpin {
+            0% { transform: translateY(0); }
+            25% { transform: translateY(-8px); }
+            50% { transform: translateY(0); }
+            75% { transform: translateY(8px); }
+            100% { transform: translateY(0); }
+        }
+
+        .result-message {
+            text-align: center;
+            padding: 14px;
+            border-radius: 60px;
+            font-weight: 800;
+            font-size: 18px;
+            margin-top: 20px;
+        }
+
+        .result-win { background: #27ae60; color: white; }
+        .result-jackpot { background: #f39c12; color: #1a1a2e; }
+        .result-lose { background: rgba(212, 50, 15, 0.4); color: #ffaa92; }
+        .result-error { background: #c0392b; color: white; }
+
+        .section-title { font-size: 14px; font-weight: 600; color: #ffaa77; margin: 16px 0 12px 0; }
+        
+        .bet-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .bet-btn {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #d4320f;
+            padding: 12px 8px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #ffc487;
+            cursor: pointer;
+            text-align: center;
+        }
+        .bet-btn:hover { background: rgba(212, 50, 15, 0.4); }
+        .bet-btn.active { background: linear-gradient(95deg, #d4320f, #ff5722); color: white; }
+        .bet-allin { background: linear-gradient(95deg, #e67e22, #f39c12); color: white; }
+
+        .spin-count-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .spin-count-btn {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #d4320f;
+            padding: 12px;
+            border-radius: 40px;
+            font-weight: 700;
+            color: #ffc487;
+            cursor: pointer;
+            text-align: center;
+        }
+        .spin-count-btn:hover { background: rgba(212, 50, 15, 0.3); }
+        .spin-count-btn.active { background: linear-gradient(95deg, #d4320f, #ff5722); color: white; }
+        .spin-count-btn.disabled { opacity: 0.4; cursor: not-allowed; }
+
+        .total-bet {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 40px;
+            padding: 14px;
+            text-align: center;
+            margin: 20px 0;
+            border: 1px solid #ff5722;
+        }
+        .total-bet span:first-child { color: #ffd8a9; }
+        .total-bet span:last-child { color: #FFD966; font-size: 28px; font-weight: 900; margin-left: 12px; }
+
+        .btn-spin {
+            width: 100%;
+            background: linear-gradient(95deg, #d4320f, #ff5722);
+            border: none;
+            padding: 18px;
+            border-radius: 60px;
+            font-weight: 800;
+            font-size: 22px;
+            color: white;
+            cursor: pointer;
+            margin-bottom: 16px;
+        }
+        .btn-spin:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .back-link { display: block; text-align: center; color: #ffaa66; text-decoration: none; margin-top: 16px; }
+        .back-link:hover { color: #ff6a2e; }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div class="card">
+            <h2>🎰 SLOT MACHINE</h2>
+            <div class="sub">Samakan 3 item untuk menang!</div>
+
+            <div class="saldo-card">
+                <span class="saldo-label">💰 SALDO ANDA</span>
+                <span class="saldo-value" id="saldoDisplay">Rp0</span>
+            </div>
+
+            <div class="slot-machine">
+                <div class="reels">
+                    <div class="reel" id="reel1">🍎</div>
+                    <div class="reel" id="reel2">🍎</div>
+                    <div class="reel" id="reel3">🍎</div>
+                </div>
+                <div id="resultMessage" class="result-message" style="display: none;"></div>
+            </div>
+
+            <div class="section-title">💰 PASANG BET</div>
+            <div class="bet-buttons">
+                <div class="bet-btn" data-bet="1000">Rp1.000</div>
+                <div class="bet-btn" data-bet="2000">Rp2.000</div>
+                <div class="bet-btn" data-bet="5000">Rp5.000</div>
+                <div class="bet-btn" data-bet="10000">Rp10.000</div>
+                <div class="bet-btn" data-bet="20000">Rp20.000</div>
+                <div class="bet-btn" data-bet="50000">Rp50.000</div>
+                <div class="bet-btn bet-allin" data-bet="allin">ALL IN</div>
+            </div>
+
+            <div class="section-title">🎲 JUMLAH SPIN</div>
+            <div class="spin-count-buttons">
+                <div class="spin-count-btn" data-spin="1">1x</div>
+                <div class="spin-count-btn" data-spin="2">2x</div>
+                <div class="spin-count-btn" data-spin="3">3x</div>
+                <div class="spin-count-btn" data-spin="4">4x</div>
+                <div class="spin-count-btn" data-spin="5">5x</div>
+            </div>
+
+            <div class="total-bet"><span>💸 TOTAL BET:</span><span id="totalBetDisplay">Rp0</span></div>
+            <button class="btn-spin" id="spinBtn">🔄 SPIN SEKARANG 🔄</button>
+            <a href="dashboard.html" class="back-link">← Kembali ke Dashboard</a>
+        </div>
+    </div>
+
+    <script>
+        // KONFIGURASI
+        const SHEETDB_API_URL = "https://sheetdb.io/api/v1/7xtgeqnropyfw";
+        
+        // DATA USER
+        let currentSaldo = 0;
+        let selectedBet = null;
+        let selectedSpinCount = 1;
+        let currentUsername = localStorage.getItem('loggedUsername');
+        let isSpinning = false;
+        let isAllIn = false;
+
+        // SIMBOL
+        const fruitSymbols = ['🍎', '🍊', '🍇', '🍓', '🍒'];
+        const allSymbols = ['🍎', '🍊', '🍇', '🍓', '🍒', '7'];
+        
+        // CEK LOGIN
+        if (!currentUsername) {
+            window.location.href = 'signin.html';
+        }
+
+        // FUNGSI SALDO
+        function loadSaldoFromLocal() {
+            let saldoStr = localStorage.getItem('userSaldo');
+            if (saldoStr) {
+                currentSaldo = parseInt(saldoStr.replace(/Rp/g, '').replace(/\./g, '')) || 0;
+            } else {
+                currentSaldo = 0;
+            }
+            updateSaldoDisplay();
+        }
+
+        function formatSaldo(amount) { return `Rp${amount.toLocaleString('id-ID')}`; }
+        function updateSaldoDisplay() { document.getElementById('saldoDisplay').innerHTML = formatSaldo(currentSaldo); }
+        
+        function updateTotalBet() {
+            let total = selectedBet ? selectedBet * selectedSpinCount : 0;
+            document.getElementById('totalBetDisplay').innerHTML = formatSaldo(total);
+        }
+
+        function updateAllInSpinLimit() {
+            const spinBtns = document.querySelectorAll('.spin-count-btn');
+            if (isAllIn) {
+                spinBtns.forEach(btn => {
+                    if (parseInt(btn.dataset.spin) !== 1) btn.classList.add('disabled');
+                });
+                if (selectedSpinCount !== 1) {
+                    selectedSpinCount = 1;
+                    updateActiveSpinButton();
+                }
+            } else {
+                spinBtns.forEach(btn => btn.classList.remove('disabled'));
+            }
+            updateTotalBet();
+        }
+
+        function updateActiveSpinButton() {
+            document.querySelectorAll('.spin-count-btn').forEach(btn => {
+                let val = parseInt(btn.dataset.spin);
+                if (val === selectedSpinCount && !(isAllIn && val !== 1)) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+
+        // EVENT TARUHAN
+        document.querySelectorAll('.bet-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.bet-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                if (this.dataset.bet === 'allin') {
+                    selectedBet = currentSaldo;
+                    isAllIn = true;
+                } else {
+                    selectedBet = parseInt(this.dataset.bet);
+                    isAllIn = false;
+                }
+                updateAllInSpinLimit();
+                updateTotalBet();
+            });
+        });
+
+        // EVENT JUMLAH SPIN
+        document.querySelectorAll('.spin-count-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (this.classList.contains('disabled')) return;
+                selectedSpinCount = parseInt(this.dataset.spin);
+                updateActiveSpinButton();
+                updateTotalBet();
+            });
+        });
+
+        // ========== LOGIKA UTAMA ==========
+        
+        // Ambil Status User dari SheetDB
+        async function getUserStatus() {
+            try {
+                // Fetch semua data dulu, lalu cari username yang cocok
+                const response = await fetch(SHEETDB_API_URL);
+                const allUsers = await response.json();
+                
+                console.log("Semua user dari SheetDB:", allUsers);
+                
+                // Cari user dengan username yang cocok
+                const foundUser = allUsers.find(user => user.Username === currentUsername);
+                
+                if (foundUser) {
+                    console.log("User ditemukan:", foundUser);
+                    console.log("Status user:", foundUser.Status);
+                    // Ambil status, jika tidak ada return kosong
+                    return foundUser.Status || '';
+                } else {
+                    console.log("User tidak ditemukan di SheetDB");
+                    return '';
+                }
+            } catch (error) {
+                console.error("Error mengambil status:", error);
+                return '';
+            }
+        }
+
+        // Generate hasil berdasarkan status
+        function getSpinResult(status) {
+            if (status === 'W') {
+                // MENANG: pilih buah acak, hasil 3 sama (tanpa 7)
+                const randomFruit = fruitSymbols[Math.floor(Math.random() * fruitSymbols.length)];
+                return [randomFruit, randomFruit, randomFruit];
+            } 
+            else if (status === 'S') {
+                // JACKPOT: 777
+                return ['7', '7', '7'];
+            } 
+            else {
+                // KALAH: hasil tidak boleh 3 sama
+                let result;
+                do {
+                    result = [
+                        allSymbols[Math.floor(Math.random() * allSymbols.length)],
+                        allSymbols[Math.floor(Math.random() * allSymbols.length)],
+                        allSymbols[Math.floor(Math.random() * allSymbols.length)]
+                    ];
+                } while (result[0] === result[1] && result[1] === result[2]);
+                return result;
+            }
+        }
+
+        // Animasi spin satu reel
+        function animateReel(reelElement, duration, finalSymbol) {
+            return new Promise((resolve) => {
+                let frames = 0;
+                const maxFrames = 15;
+                const interval = setInterval(() => {
+                    const randomSymbol = allSymbols[Math.floor(Math.random() * allSymbols.length)];
+                    reelElement.innerText = randomSymbol;
+                    frames++;
+                    if (frames >= maxFrames) {
+                        clearInterval(interval);
+                        reelElement.innerText = finalSymbol;
+                        resolve();
+                    }
+                }, duration / maxFrames);
+            });
+        }
+
+        // Spin satu kali
+        async function spinOnce(betAmount, status) {
+            if (betAmount > currentSaldo) {
+                return { success: false, message: 'Saldo tidak cukup!' };
+            }
+            
+            // Generate hasil berdasarkan status
+            const result = getSpinResult(status);
+            
+            // Kurangi saldo
+            currentSaldo -= betAmount;
+            updateSaldoDisplay();
+            
+            // Animasi (berurutan)
+            await animateReel(document.getElementById('reel1'), 400, result[0]);
+            await animateReel(document.getElementById('reel2'), 400, result[1]);
+            await animateReel(document.getElementById('reel3'), 400, result[2]);
+            
+            // Cek kemenangan
+            const isWin = (result[0] === result[1] && result[1] === result[2]);
+            let winAmount = 0;
+            let winType = '';
+            
+            if (isWin) {
+                if (result[0] === '7') {
+                    winAmount = betAmount * 5;
+                    winType = 'JACKPOT! 5x lipat!';
+                } else {
+                    winAmount = betAmount * 2;
+                    winType = 'MENANG! 2x lipat!';
+                }
+                currentSaldo += winAmount;
+                updateSaldoDisplay();
+            }
+            
+            return { success: true, result, isWin, winAmount, winType, betAmount };
+        }
+
+        // Proses multiple spin
+        async function processMultipleSpins(betPerSpin, spinCount, status) {
+            let totalWin = 0;
+            let lastResult = null;
+            let totalLoss = betPerSpin * spinCount;
+            let winCount = 0;
+            
+            for (let i = 0; i < spinCount; i++) {
+                const spinResult = await spinOnce(betPerSpin, status);
+                
+                if (!spinResult.success) {
+                    return { success: false, message: spinResult.message };
+                }
+                
+                if (spinResult.isWin) {
+                    totalWin += spinResult.winAmount;
+                    winCount++;
+                }
+                lastResult = spinResult;
+                
+                // Delay antar spin
+                if (i < spinCount - 1) {
+                    await new Promise(r => setTimeout(r, 300));
+                }
+            }
+            
+            return { success: true, totalWin, lastResult, totalLoss, winCount };
+        }
+
+        // Update saldo ke SheetDB
+        async function updateSaldoToSheetDB() {
+            try {
+                const searchUrl = `${SHEETDB_API_URL}/Username/${encodeURIComponent(currentUsername)}`;
+                await fetch(searchUrl, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ data: { Saldo: formatSaldo(currentSaldo) } })
+                });
+                localStorage.setItem('userSaldo', formatSaldo(currentSaldo));
+                return true;
+            } catch (error) {
+                console.error("Update saldo error:", error);
+                return false;
+            }
+        }
+
+        // Tampilkan pesan
+        function showMessage(message, type) {
+            const msgEl = document.getElementById('resultMessage');
+            msgEl.innerHTML = message;
+            msgEl.className = `result-message result-${type}`;
+            msgEl.style.display = 'block';
+            setTimeout(() => {
+                msgEl.style.display = 'none';
+            }, 3500);
+        }
+
+        // MAIN SPIN
+        document.getElementById('spinBtn').addEventListener('click', async () => {
+            if (isSpinning) {
+                showMessage('⏳ Loading...', 'error');
+                return;
+            }
+            
+            if (!selectedBet) {
+                showMessage('⚠️ Pilih taruhan terlebih dahulu!', 'error');
+                return;
+            }
+            
+            const totalBet = selectedBet * selectedSpinCount;
+            if (totalBet > currentSaldo) {
+                showMessage(`⚠️ Saldo tidak cukup! Butuh ${formatSaldo(totalBet)}`, 'error');
+                return;
+            }
+            
+            if (isAllIn && selectedSpinCount !== 1) {
+                showMessage('⚠️ Mode ALL IN hanya bisa 1x spin!', 'error');
+                return;
+            }
+            
+            isSpinning = true;
+            document.getElementById('spinBtn').disabled = true;
+            
+            // Ambil status user dari SheetDB
+            showMessage('Loading...', 'error');
+            const userStatus = await getUserStatus();
+            console.log("Status yang didapat:", userStatus);
+            
+            let finalStatus = 'L';
+            if (userStatus === 'W') finalStatus = 'W';
+            else if (userStatus === 'S') finalStatus = 'S';
+            else finalStatus = 'L';
+            
+            // Proses spin
+            const result = await processMultipleSpins(selectedBet, selectedSpinCount, finalStatus);
+            
+            if (result.success) {
+                if (result.totalWin > 0) {
+                    if (result.lastResult.result[0] === '7⃣') {
+                        showMessage(`🎉 JACKPOT! Menang ${formatSaldo(result.totalWin)}! 🎉`, 'jackpot');
+                    } else {
+                        showMessage(`🎉 MENANG ${result.winCount}x! Total ${formatSaldo(result.totalWin)}! 🎉`, 'win');
+                    }
+                } else {
+                    showMessage(`😭 KALAH! Loss ${formatSaldo(result.totalLoss)}`, 'lose');
+                }
+                await updateSaldoToSheetDB();
+            } else {
+                showMessage(`⚠️ ${result.message}`, 'error');
+            }
+            
+            isSpinning = false;
+            document.getElementById('spinBtn').disabled = false;
+        });
+
+        // INISIALISASI DEFAULT
+        document.querySelector('.bet-btn[data-bet="1000"]').classList.add('active');
+        selectedBet = 1000;
+        isAllIn = false;
+        
+        document.querySelector('.spin-count-btn[data-spin="1"]').classList.add('active');
+        selectedSpinCount = 1;
+        
+        loadSaldoFromLocal();
+        updateTotalBet();
+        
+        console.log("Spin.html siap! Username:", currentUsername);
+    </script>
+</body>
+</html>

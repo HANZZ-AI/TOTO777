@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Toto 777 - Admin Panel</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, 'Segoe UI', Roboto, sans-serif; }
+        body { background: linear-gradient(145deg, #0a0a0a 0%, #1a1a2e 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 1400px; margin: 0 auto; }
+        .header { text-align: center; margin-bottom: 30px; }
+        .header h1 { font-size: 36px; background: linear-gradient(135deg, #FFD966, #FF4500); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .header p { color: #ffbb77; margin-top: 8px; }
+        .toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px; }
+        .refresh-btn { background: linear-gradient(95deg, #d4320f, #ff5722); border: none; padding: 12px 28px; border-radius: 40px; font-weight: 700; color: white; cursor: pointer; font-size: 16px; }
+        .refresh-btn:hover { transform: scale(0.97); }
+        .back-link { color: #ffaa66; text-decoration: none; font-size: 14px; }
+        .stats { display: flex; gap: 20px; margin-bottom: 25px; flex-wrap: wrap; }
+        .stat-card { background: rgba(0,0,0,0.5); border-radius: 24px; padding: 15px 25px; border: 1px solid #ff5722; }
+        .stat-card span:first-child { color: #ffaa77; }
+        .stat-card span:last-child { color: #FFD966; font-size: 28px; font-weight: 800; margin-left: 15px; }
+        table { width: 100%; background: rgba(0,0,0,0.6); border-radius: 24px; overflow: hidden; border-collapse: collapse; }
+        th { background: #d4320f; color: white; padding: 15px; text-align: left; }
+        td { padding: 12px 15px; border-bottom: 1px solid rgba(255,87,34,0.3); color: #ffd8a9; }
+        tr:hover { background: rgba(212,50,15,0.2); }
+        .status-badge { display: inline-block; padding: 5px 12px; border-radius: 40px; font-weight: 700; font-size: 12px; }
+        .status-W { background: #27ae60; color: white; }
+        .status-L { background: #c0392b; color: white; }
+        .status-S { background: #f39c12; color: #1a1a2e; }
+        .status-default { background: #7f8c8d; color: white; }
+        .btn-change { background: #3498db; border: none; padding: 6px 12px; border-radius: 20px; color: white; cursor: pointer; margin-right: 8px; font-size: 12px; }
+        .btn-delete { background: #e74c3c; border: none; padding: 6px 12px; border-radius: 20px; color: white; cursor: pointer; font-size: 12px; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); justify-content: center; align-items: center; z-index: 1000; }
+        .modal-content { background: #1a1a2e; border-radius: 32px; padding: 30px; max-width: 400px; width: 90%; border: 2px solid #ff5722; }
+        .modal-content h3 { color: #ffd966; margin-bottom: 20px; }
+        .modal-buttons { display: flex; gap: 15px; margin-top: 20px; flex-wrap: wrap; }
+        .modal-buttons button { flex: 1; padding: 12px; border-radius: 40px; font-weight: 700; cursor: pointer; border: none; }
+        .status-option-W { background: #27ae60; color: white; }
+        .status-option-L { background: #c0392b; color: white; }
+        .status-option-S { background: #f39c12; color: #1a1a2e; }
+        .loading { text-align: center; color: #ffbb77; padding: 40px; font-size: 18px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎛️ ADMIN PANEL</h1>
+            <p>⚡ Kontrol semua user & atur menang/kalah ⚡</p>
+        </div>
+
+        <div class="toolbar">
+            <button class="refresh-btn" id="refreshBtn">🔄 REFRESH DATA</button>
+            <a href="index.html" class="back-link">← Kembali ke Beranda</a>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card"><span>👥 Total User:</span><span id="totalUser">0</span></div>
+            <div class="stat-card"><span>🏆 User MENANG (W):</span><span id="totalW">0</span></div>
+            <div class="stat-card"><span>💀 User KALAH (L):</span><span id="totalL">0</span></div>
+            <div class="stat-card"><span>🎰 User JACKPOT (S):</span><span id="totalS">0</span></div>
+        </div>
+
+        <div id="tableContainer">
+            <div class="loading">📡 Mengambil data dari Database...</div>
+        </div>
+    </div>
+
+    <div id="statusModal" class="modal">
+        <div class="modal-content">
+            <h3>🎮 Ubah Status User</h3>
+            <p style="color: white; margin-bottom: 15px;" id="modalUsername">Username: -</p>
+            <div class="modal-buttons">
+                <button class="status-option-W" data-status="W">✅ MENANG (W)</button>
+                <button class="status-option-L" data-status="L">❌ KALAH (L)</button>
+                <button class="status-option-S" data-status="S">🎰 JACKPOT (S)</button>
+            </div>
+            <div class="modal-buttons" style="margin-top: 10px;">
+                <button id="closeModalBtn" style="background: #7f8c8d; color: white;">BATAL</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const SHEETDB_API_URL = "https://sheetdb.io/api/v1/7xtgeqnropyfw";
+        let selectedUsername = '';
+
+        // Ambil semua data
+        async function fetchUsers() {
+            try {
+                const response = await fetch(SHEETDB_API_URL);
+                if (!response.ok) throw new Error('Gagal fetch');
+                return await response.json();
+            } catch (err) {
+                console.error(err);
+                return [];
+            }
+        }
+
+        // Render tabel
+        async function renderTable() {
+            const users = await fetchUsers();
+            
+            if (!users.length) {
+                document.getElementById('tableContainer').innerHTML = '<div class="loading">📭 Tidak ada data user</div>';
+                document.getElementById('totalUser').innerText = '0';
+                document.getElementById('totalW').innerText = '0';
+                document.getElementById('totalL').innerText = '0';
+                document.getElementById('totalS').innerText = '0';
+                return;
+            }
+
+            // Update stats
+            document.getElementById('totalUser').innerText = users.length;
+            document.getElementById('totalW').innerText = users.filter(u => u.Status === 'W').length;
+            document.getElementById('totalL').innerText = users.filter(u => u.Status === 'L').length;
+            document.getElementById('totalS').innerText = users.filter(u => u.Status === 'S').length;
+
+            // Buat tabel
+            let html = `<table><thead><tr><th>Username</th><th>Password</th><th>Saldo</th><th>Status</th><th>Aksi</th></tr></thead><tbody>`;
+            
+            users.forEach(user => {
+                let statusClass = 'status-default';
+                let statusText = user.Status || 'KOSONG';
+                if (user.Status === 'W') { statusClass = 'status-W'; statusText = '✅ MENANG'; }
+                else if (user.Status === 'L') { statusClass = 'status-L'; statusText = '❌ KALAH'; }
+                else if (user.Status === 'S') { statusClass = 'status-S'; statusText = '🎰 JACKPOT'; }
+                
+                html += `<tr>
+                    <td>${escapeHtml(user.Username)}</td>
+                    <td>${escapeHtml(user.Password)}</td>
+                    <td>${escapeHtml(user.Saldo || 'Rp0')}</td>
+                    <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                    <td>
+                        <button class="btn-change" data-username="${escapeHtml(user.Username)}">🎮 Change Status</button>
+                        <button class="btn-delete" data-username="${escapeHtml(user.Username)}">🗑️ Del</button>
+                    </td>
+                </tr>`;
+            });
+            
+            html += '</tbody></table>';
+            document.getElementById('tableContainer').innerHTML = html;
+            
+            // Attach event
+            document.querySelectorAll('.btn-change').forEach(btn => {
+                btn.addEventListener('click', () => openStatusModal(btn.dataset.username));
+            });
+            document.querySelectorAll('.btn-delete').forEach(btn => {
+                btn.addEventListener('click', () => deleteUser(btn.dataset.username));
+            });
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        // Update status
+        async function updateUserStatus(username, status) {
+            try {
+                const url = `${SHEETDB_API_URL}/Username/${encodeURIComponent(username)}`;
+                const response = await fetch(url, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ data: { Status: status } })
+                });
+                
+                if (!response.ok) throw new Error('Gagal update');
+                
+                alert(`✅ Status ${username} diubah menjadi ${status === 'W' ? 'MENANG' : status === 'L' ? 'KALAH' : 'JACKPOT'}!`);
+                await renderTable();
+            } catch (err) {
+                alert('❌ Gagal update status: ' + err.message);
+            }
+        }
+
+        // Delete user
+        async function deleteUser(username) {
+            if (!confirm(`Hapus user "${username}"?`)) return;
+            try {
+                const url = `${SHEETDB_API_URL}/Username/${encodeURIComponent(username)}`;
+                await fetch(url, { method: 'DELETE' });
+                alert(`✅ User ${username} dihapus!`);
+                await renderTable();
+            } catch (err) {
+                alert('❌ Gagal hapus: ' + err.message);
+            }
+        }
+
+        function openStatusModal(username) {
+            selectedUsername = username;
+            document.getElementById('modalUsername').innerHTML = `Username: ${username}`;
+            document.getElementById('statusModal').style.display = 'flex';
+        }
+
+        // Event listeners
+        document.getElementById('refreshBtn').addEventListener('click', renderTable);
+        document.getElementById('closeModalBtn').addEventListener('click', () => {
+            document.getElementById('statusModal').style.display = 'none';
+        });
+        
+        document.querySelectorAll('.status-option-W, .status-option-L, .status-option-S').forEach(btn => {
+            btn.addEventListener('click', async () => {
+                const status = btn.getAttribute('data-status');
+                await updateUserStatus(selectedUsername, status);
+                document.getElementById('statusModal').style.display = 'none';
+            });
+        });
+        
+        // Load pertama
+        renderTable();
+    </script>
+</body>
+</html>

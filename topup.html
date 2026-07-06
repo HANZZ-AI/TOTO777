@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Toto 777 - Top Up Saldo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #3a0b0b 0%, #1f0303 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 32px 28px;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 69, 0, 0.5);
+            border: 1px solid #d4320f;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFD966 0%, #FF4500 80%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .sub {
+            text-align: center;
+            color: #ffbb77;
+            font-size: 13px;
+            margin-bottom: 28px;
+            border-bottom: 1px dashed #b8432e;
+            display: inline-block;
+            width: auto;
+            margin-left: auto;
+            margin-right: auto;
+            padding-bottom: 6px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #ffd8a9;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid #b8432e;
+            border-radius: 40px;
+            font-size: 16px;
+            color: #fff0e0;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            border-color: #ff6a3d;
+            box-shadow: 0 0 0 2px rgba(255, 80, 40, 0.5);
+        }
+
+        .nominal-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .nominal-btn {
+            background: rgba(212, 50, 15, 0.2);
+            border: 2px solid #d4320f;
+            padding: 12px;
+            border-radius: 40px;
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffc487;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .nominal-btn:hover {
+            background: rgba(212, 50, 15, 0.5);
+            border-color: #ff6a3d;
+            transform: scale(0.98);
+        }
+
+        .nominal-btn.active {
+            background: linear-gradient(95deg, #d4320f, #ff5722);
+            color: white;
+            border-color: #ffaa66;
+        }
+
+        .custom-note {
+            font-size: 12px;
+            color: #ffaa77;
+            text-align: center;
+            margin: 12px 0;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            background: linear-gradient(95deg, #00b894, #00e6b8);
+            border: none;
+            padding: 14px;
+            border-radius: 40px;
+            font-weight: 800;
+            font-size: 18px;
+            color: #0a2f28;
+            margin-top: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(0, 184, 148, 0.3);
+        }
+
+        button[type="submit"]:hover {
+            background: linear-gradient(95deg, #00e6b8, #00ffcc);
+            transform: scale(0.98);
+        }
+
+        .info-note {
+            margin-top: 24px;
+            background: #2c1511b3;
+            border-radius: 24px;
+            padding: 14px;
+            font-size: 12px;
+            text-align: center;
+            color: #ffcd94;
+            border-left: 3px solid #ff5722;
+        }
+
+        .error-message {
+            color: #ffaa92;
+            font-size: 12px;
+            margin-top: 6px;
+            margin-left: 12px;
+        }
+
+        .success-message {
+            color: #a8ffd6;
+            background: #006b58;
+            padding: 12px;
+            border-radius: 40px;
+            text-align: center;
+            margin-top: 16px;
+            font-weight: 500;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #ffaa66;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            color: #ff6a2e;
+        }
+
+        .loading {
+            text-align: center;
+            color: #ffbb77;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>💰 TOP UP SALDO</h2>
+        <div style="text-align: center;"><div class="sub">Isi saldo akun</div></div>
+
+        <form id="formTopup">
+            <div class="form-group">
+                <label>👤 Username Tujuan</label>
+                <input type="text" id="targetUsername" placeholder="Masukkan Username" autocomplete="off" required>
+            </div>
+
+            <div class="form-group">
+                <label>💰 Pilih Nominal Top Up</label>
+                <div class="nominal-buttons">
+                    <div class="nominal-btn" data-nominal="10000">Rp 10.000</div>
+                    <div class="nominal-btn" data-nominal="30000">Rp 30.000</div>
+                    <div class="nominal-btn" data-nominal="50000">Rp 50.000</div>
+                    <div class="nominal-btn" data-nominal="100000">Rp 100.000</div>
+                </div>
+            </div>
+
+            <button type="submit">💸 PROSES TOP UP 💸</button>
+        </form>
+        <div id="topupMessageArea"></div>
+        <a href="dashboard.html" class="back-link">← Kembali ke Dashboard</a>
+    </div>
+
+    <script>
+        const SHEETDB_API_URL = "https://sheetdb.io/api/v1/7xtgeqnropyfw";
+
+        // Ambil data user yang login dari localStorage
+        const loggedUsername = localStorage.getItem('loggedUsername');
+        const isLoggedIn = localStorage.getItem('isLoggedIn');
+
+        // Jika belum login, redirect ke signin
+        if (!isLoggedIn || isLoggedIn !== 'true') {
+            window.location.href = 'signin.html';
+        }
+
+        // Variabel untuk menyimpan nominal yang dipilih
+        let selectedNominal = null;
+
+        // Pilih elemen nominal button
+        const nominalBtns = document.querySelectorAll('.nominal-btn');
+        const selectedNominalInput = document.getElementById('selectedNominal');
+
+        // Event klik untuk nominal buttons
+        nominalBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                nominalBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                selectedNominal = parseInt(this.getAttribute('data-nominal'));
+                selectedNominalInput.value = selectedNominal;
+            });
+        });
+
+        // Fungsi untuk mengambil semua data user dari SheetDB
+        async function fetchUsersFromSheetDB() {
+            try {
+                const response = await fetch(SHEETDB_API_URL);
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const data = await response.json();
+                return data;
+            } catch (err) {
+                console.error("Gagal fetch SheetDB:", err);
+                return null;
+            }
+        }
+
+        // Fungsi mencari user berdasarkan username (case insensitive)
+        async function findUserByUsername(username) {
+            const users = await fetchUsersFromSheetDB();
+            if (!users || !Array.isArray(users)) return null;
+            
+            // Cari dengan case insensitive
+            const foundUser = users.find(user => 
+                user.Username && user.Username.toLowerCase() === username.toLowerCase()
+            );
+            
+            return foundUser;
+        }
+
+        // Fungsi untuk update saldo user tertentu di SheetDB
+        async function updateUserSaldo(username, newSaldo) {
+            try {
+                // SheetDB update menggunakan search dengan method PATCH
+                // Format: PATCH ke /api/v1/{api_key}/Username/{value}
+                const searchUrl = `${SHEETDB_API_URL}/Username/${encodeURIComponent(username)}`;
+                
+                const updatePayload = {
+                    data: {
+                        Saldo: newSaldo
+                    }
+                };
+                
+                const updateResponse = await fetch(searchUrl, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(updatePayload)
+                });
+                
+                if (!updateResponse.ok) {
+                    const errorText = await updateResponse.text();
+                    console.error("Update error response:", errorText);
+                    throw new Error(`Gagal update: ${updateResponse.status}`);
+                }
+                
+                return { success: true, message: `Berhasil Top Up! Saldo baru: ${newSaldo}` };
+            } catch (error) {
+                console.error("Update saldo error:", error);
+                return { success: false, message: error.message };
+            }
+        }
+
+        // Fungsi untuk parse saldo dari string "RpXXX" ke angka
+        function parseSaldo(saldoStr) {
+            if (!saldoStr) return 0;
+            const cleaned = saldoStr.replace(/Rp/g, '').replace(/\./g, '').trim();
+            const parsed = parseInt(cleaned);
+            return isNaN(parsed) ? 0 : parsed;
+        }
+
+        // Fungsi untuk format saldo ke RpXXX
+        function formatSaldo(amount) {
+            return `Rp${amount.toLocaleString('id-ID')}`;
+        }
+
+        // Fungsi menampilkan pesan
+        function showMessage(containerId, message, isError = true) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            const msgDiv = document.createElement('div');
+            msgDiv.className = isError ? 'error-message' : 'success-message';
+            msgDiv.innerHTML = isError ? `⚠️ ${message}` : `✅ ${message}`;
+            container.innerHTML = '';
+            container.appendChild(msgDiv);
+            setTimeout(() => {
+                if (container.firstChild === msgDiv) container.innerHTML = '';
+            }, 5000);
+        }
+
+        // Event submit form topup
+        const formTopup = document.getElementById('formTopup');
+        formTopup.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const targetUsername = document.getElementById('targetUsername').value.trim();
+            
+            if (!targetUsername) {
+                showMessage('topupMessageArea', 'Masukkan username tujuan!', true);
+                return;
+            }
+            
+            if (!selectedNominal) {
+                showMessage('topupMessageArea', 'Pilih nominal top up terlebih dahulu!', true);
+                return;
+            }
+            
+            // Tampilkan loading
+            showMessage('topupMessageArea', 'Memproses Top Up...', false);
+            
+            // Cek apakah user target ada di database (case insensitive)
+            const targetUser = await findUserByUsername(targetUsername);
+            
+            if (!targetUser) {
+                showMessage('topupMessageArea', `Username "${targetUsername}" tidak ditemukan di database! Periksa kembali username.`, true);
+                return;
+            }
+            
+            // Ambil username asli dari database (biar case sensitive untuk update)
+            const originalUsername = targetUser.Username;
+            
+            // Ambil saldo saat ini
+            const currentSaldo = parseSaldo(targetUser.Saldo);
+            
+            // Hitung saldo baru
+            const newSaldoAmount = currentSaldo + selectedNominal;
+            const newSaldoFormatted = formatSaldo(newSaldoAmount);
+            
+            // Update saldo di SheetDB
+            const updateResult = await updateUserSaldo(originalUsername, newSaldoFormatted);
+            
+            if (updateResult.success) {
+                showMessage('topupMessageArea', `✅ Top up Rp${selectedNominal.toLocaleString('id-ID')} untuk ${originalUsername} BERHASIL! Saldo Terisi: ${newSaldoFormatted}`, false);
+                
+                // Reset form
+                document.getElementById('targetUsername').value = '';
+                nominalBtns.forEach(btn => btn.classList.remove('active'));
+                selectedNominal = null;
+                selectedNominalInput.value = '';
+                
+                // Jika user yang login adalah user yang di-topup, update localStorage juga
+                if (originalUsername.toLowerCase() === loggedUsername.toLowerCase()) {
+                    localStorage.setItem('userSaldo', newSaldoFormatted);
+                }
+            } else {
+                showMessage('topupMessageArea', `❌ Gagal top up: ${updateResult.message}`, true);
+            }
+        });
+    </script>
+</body>
+</html>
